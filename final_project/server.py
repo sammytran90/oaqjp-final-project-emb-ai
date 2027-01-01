@@ -10,13 +10,17 @@ app = Flask(__name__, template_folder="../templates", static_folder="../static")
 
 @app.route("/")
 def index():
-    """Display the emotion detection form."""
+    """Render the form that submits text to /emotionDetector."""
     return render_template("index.html")
 
 
 @app.route("/emotionDetector")
 def emotion_detector_route():
-    """Analyze the submitted text and format the scores for the web page."""
+    """Return emotion scores or a message explaining why analysis failed.
+
+    The supplied JavaScript displays only HTTP 200 responses, so the route
+    returns user-facing errors as strings with Flask's default status.
+    """
     text_to_analyze = request.args.get("textToAnalyze", "")
     try:
         result = emotion_detector(text_to_analyze)
